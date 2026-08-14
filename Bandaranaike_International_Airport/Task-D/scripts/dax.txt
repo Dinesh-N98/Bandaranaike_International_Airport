@@ -1,0 +1,45 @@
+// ── Core volume metrics ──────────────────────────────
+
+Total Flights = 
+COUNTROWS('BIA_CMB_Dataset')
+// Simple row count = total flights (arrivals + departures combined)
+
+Total Passengers = 
+SUM('BIA_CMB_Dataset'[Passenger_Count])
+// Sum of passengers across all flights in current filter context
+
+
+// ── Delay metrics ────────────────────────────────────
+
+Average Delay = 
+AVERAGE('BIA_CMB_Dataset'[Delay_Minutes])
+// Mean delay in minutes; responds to slicers (Date, Airline, etc.)
+
+
+// ── Load Factor (uses raw column, NOT Passenger_Count/Aircraft_Capacity) ──
+// Justification: 16/40 flights (40%) show Passenger_Count > Aircraft_Capacity,
+// a row-level data inconsistency. The pre-supplied Load_Factor_% column is
+// self-consistent (max 99%, no impossible values) and used as the
+// authoritative field instead, per the Day 23 data-quality finding (Appendix D).
+
+Overall Load Factor = 
+AVERAGE('BIA_CMB_Dataset'[Load_Factor_%])
+// Passenger-weighted alternative if you want it instead of simple average:
+// Overall Load Factor (Weighted) = 
+//     DIVIDE(
+//         SUMX('BIA_CMB_Dataset', [Passenger_Count] * [Load_Factor_%]),
+//         SUM('BIA_CMB_Dataset'[Passenger_Count])
+//     )
+
+
+// ── Conditional alert measure ────────────────────────
+
+Alert_Flag = 
+VAR AvgDelay = [Average Delay]
+RETURN
+    IF(
+        AvgDelay > 45, "Red",
+        IF(AvgDelay > 15, "Yellow", "Green")
+    )
+// Traffic-light status tied to the current filter context (e.g. per Airline
+// when sliced). Thresholds match Instruction-Timeline Day 24 spec.

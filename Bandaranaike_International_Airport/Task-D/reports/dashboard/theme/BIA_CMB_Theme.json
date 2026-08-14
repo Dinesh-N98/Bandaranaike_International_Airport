@@ -1,0 +1,91 @@
+{
+  "name": "Bandaranaike International Airport",
+  "dataColors": [
+    "#0072b2",
+    "#e69f00",
+    "#d55e00",
+    "#56b4e9",
+    "#cc79a7",
+    "#009e73"
+  ],
+  "background": "#0f1b2d",
+  "foreground": "#e8edf2",
+  "tableAccent": "#1f7a8c",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#16273d"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#2c4e68"
+              }
+            },
+            "radius": 4
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#dceaf5"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#16273d"
+              }
+            },
+            "fontSize": 14,
+            "fontFamily": "Segoe UI Semibold",
+            "bold": true
+          }
+        ],
+        "outspacePane": [
+          {
+            "backgroundColor": {
+              "solid": {
+                "color": "#0f1b2d"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "textClasses": {
+    "title": {
+      "color": "#dceaf5",
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14
+    },
+    "label": {
+      "color": "#e8edf2",
+      "fontFace": "Segoe UI",
+      "fontSize": 11
+    },
+    "callout": {
+      "color": "#1f7a8c",
+      "fontFace": "Segoe UI",
+      "fontSize": 28
+    },
+    "header": {
+      "color": "#dceaf5",
+      "fontFace": "Segoe UI",
+      "fontSize": 12
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "name": "Bandaranaike International Airport Dark",
+  "dataColors": [
+    "#0072b2",
+    "#e69f00",
+    "#d55e00",
+    "#56b4e9",
+    "#cc79a7",
+    "#009e73"
+  ],
+  "background": "#0D1117",
+  "foreground": "#E6EDF3",
+  "tableAccent": "#1f7a8c",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": "#161B22"
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#30363D"
+              }
+            }
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#79C0FF"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#161B22"
+              }
+            },
+            "fontSize": 14,
+            "fontFamily": "Segoe UI",
+            "bold": false,
+            "fontBold": false
+          }
+        ]
+      }
+    }
+  },
+  "textClasses": {
+    "title": {
+      "color": "#79C0FF",
+      "fontFace": "Segoe UI",
+      "fontSize": 14
+    },
+    "label": {
+      "color": "#E6EDF3",
+      "fontFace": "Segoe UI",
+      "fontSize": 11
+    },
+    "callout": {
+      "color": "#1f7a8c",
+      "fontFace": "Segoe UI",
+      "fontSize": 28
+    },
+    "header": {
+      "color": "#79C0FF",
+      "fontFace": "Segoe UI",
+      "fontSize": 12
+    }
+  }
+}
